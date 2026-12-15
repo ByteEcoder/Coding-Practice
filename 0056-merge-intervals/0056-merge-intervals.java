@@ -1,38 +1,25 @@
 class Solution {
     public int[][] merge(int[][] intervals) {
-        int n = intervals.length;
-        if (n == 1 || n == 0)
-            return intervals;
-        PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> Integer.compare(a[0], b[0]));
-        for (int row[] : intervals) {
-            pq.offer(row);
-        }
-        ArrayList<int[]> list = new ArrayList<>();
+        
+        Arrays.sort(intervals,(a,b)->a[0]-b[0]);
+        List<int[]> list=new ArrayList<>();
+        int[] curr=intervals[0];
 
-        while (!pq.isEmpty()) {
-            int curr[] = pq.poll();
-
-            if (pq.isEmpty()) {
+        for(int i=1;i<intervals.length;i++)
+        {
+            if(intervals[i][0]<=curr[1])
+            {
+                curr[1]=Math.max(curr[1],intervals[i][1]);
+            }
+            else
+            {
                 list.add(curr);
-                break;
+                curr=intervals[i];
             }
 
-            int next[] = pq.peek();
-
-            if (curr[1] >= next[0]) {
-                pq.poll();
-                pq.offer(new int[] { curr[0], Math.max(curr[1], next[1]) });
-            } else {
-                list.add(curr);
-            }
         }
+        list.add(curr);
+        return list.toArray(new int[list.size()][]);
 
-        int res[][] = new int[list.size()][2];
-
-        for (int i = 0; i < list.size(); i++) {
-            res[i] = list.get(i);
-        }
-
-        return res;
     }
 }
