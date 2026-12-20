@@ -1,27 +1,30 @@
 class Solution {
     public List<List<String>> groupAnagrams(String[] strs) {
-        HashMap<String, List<String>> map = new HashMap<>();
-        List<List<String>> list = new LinkedList<>();
+        HashMap<String,List<String>> map=new HashMap<>();
+        List<List<String>> res=new LinkedList<>();
 
-        for(int i=0; i<strs.length; i++){
+        int n=strs.length;
 
-            char[] stt = strs[i].toCharArray();
-            Arrays.sort(stt);
-            String st = new String(stt);
+        for(int i=0;i<n;i++)
+        {
+            char[] stc=strs[i].toCharArray();
+            Arrays.sort(stc);
+            String st=new String(stc);
 
-            if(map.containsKey(st)){
-                map.get(st).add(strs[i]);
-            }else{
-                List<String> list2 = new LinkedList<>();
-                list2.add(strs[i]);
-                map.put(st, list2);
+            if(map.containsKey(st))
+            map.get(st).add(strs[i]);
+            else
+            {
+                List<String> list=new LinkedList<>();
+                list.add(strs[i]);
+                map.put(st,list);
             }
         }
-
-        for(String key : map.keySet()){
-            list.add(map.get(key));
+        for(String key:map.keySet())
+        {
+            res.add(map.get(key));
         }
-        return list;
-        
+
+        return res;
     }
 }
